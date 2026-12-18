@@ -3,375 +3,281 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>CityCare Admin Dashboard</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CityCare | Smart City</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#172554}
-button,input,select,textarea{font:inherit}
-button{cursor:pointer;border:0;border-radius:7px;padding:11px 15px;background:#1554ae;color:white}
-input,select,textarea{padding:11px;border:1px solid #cbd5e1;border-radius:7px;width:100%;margin:7px 0 14px}
-.hidden{display:none!important}
-header{background:#123e82;color:white;padding:17px;text-align:center}
-.login{max-width:420px;margin:35px auto;padding:22px;background:white;border-radius:13px}
-.layout{display:flex;min-height:100vh}
-.sidebar{width:220px;background:#06459d;color:white;padding:20px 12px;flex-shrink:0}
-.logo{font-size:23px;font-weight:bold;padding:12px}
-.nav{display:block;width:100%;text-align:left;margin:9px 0;background:transparent;color:white}
-.nav.active,.nav:hover{background:#ffffff30}
-.main{flex:1;min-width:0;padding:18px}
-.topbar{background:white;padding:15px;border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}
-.topbar input{max-width:280px;margin:0}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
-.card{background:white;padding:17px;border-radius:11px;box-shadow:0 2px 9px #0000000b;margin-bottom:15px;min-width:0}
-.stat{border-bottom:3px solid #2563eb}
-.stat p{color:#64748b;margin:0}
-.stat h2{font-size:29px;margin:12px 0}
-.green{color:#16a36a}.orange{color:#d97706}.blue{color:#2563eb}
-.middle{display:grid;grid-template-columns:2fr 1fr;gap:15px}
-.bottom{display:grid;grid-template-columns:1.4fr 1fr;gap:15px}
-.chart{width:100%;height:auto}
-table{width:100%;border-collapse:collapse;font-size:13px}
-th,td{text-align:left;padding:12px 7px;border-bottom:1px solid #e2e8f0}
-th{color:#64748b}
-.tag{padding:5px 8px;border-radius:20px;background:#e0f2fe;color:#0369a1;font-size:11px}
-.tag.done{background:#dcfce7;color:#15803d}
-.tag.progress{background:#fef3c7;color:#b45309}
-.bar{height:9px;background:#e2e8f0;border-radius:10px;margin:8px 0 15px;overflow:hidden}
-.bar span{display:block;height:100%;background:#2563eb}
-.menu-button{display:none}
-.section{display:none}
-.section.active{display:block}
-.complaint-card{border:1px solid #e2e8f0;padding:13px;border-radius:8px;margin:10px 0;background:white}
-.small{font-size:12px;color:#64748b}
-@media(max-width:750px){
- .layout{display:block}
- .sidebar{width:100%;padding:9px;display:flex;overflow-x:auto;align-items:center;gap:5px}
- .logo{font-size:17px;padding:7px}
- .nav{white-space:nowrap;width:auto;font-size:12px;padding:9px}
- .main{padding:10px}
- .stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
- .middle,.bottom{grid-template-columns:1fr}
- .topbar{flex-wrap:wrap}
- .topbar input{max-width:100%;width:100%}
- table{font-size:11px}
- th,td{padding:8px 4px}
-}
+body{margin:0;font-family:Arial;background:#f2f5fb;color:#17243b}
+header{background:#142d50;color:white;padding:20px}
+header h1{margin:0}
+header p{margin:6px 0 0;color:#cbd8ed}
+.container{max-width:1000px;margin:25px auto;padding:15px}
+.card{background:white;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #142d5010}
+h2{color:#18365e}
+input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
+textarea{min-height:90px}
+button{background:#1764d1;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;margin:4px}
+button:hover{opacity:.88}
+.secondary{background:#52647d}
+.danger{background:#c0392b}
+.hidden{display:none}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+.stat{background:#eaf2ff;padding:18px;border-radius:10px}
+.stat strong{display:block;font-size:27px;color:#1456ad;margin-top:8px}
+.item{border:1px solid #e0e6ef;padding:15px;border-radius:9px;margin:12px 0}
+small{color:#66758a}
+.status{font-weight:bold;color:#1456ad}
+footer{text-align:center;padding:20px;color:#738096}
 </style>
 </head>
 <body>
 
-<!-- LOGIN -->
-<div id="loginPage">
-<header><h1>🏙️ CityCare</h1><p>Smart City Management Portal</p></header>
-<div class="login">
+<header>
+<h1>🏙️ CityCare</h1>
+<p>Smart City Complaint Management System</p>
+</header>
+
+<div class="container">
+
+<section id="auth" class="card">
 <h2>Welcome to CityCare</h2>
-<p>Choose your portal</p>
-<button onclick="citizenLoginPage()">Citizen Login</button>
-<button onclick="adminLoginPage()">Admin Login</button>
-<div id="loginForm" class="hidden">
-<h3 id="loginTitle"></h3>
-<input id="loginName" placeholder="Enter your name">
-<input id="loginPass" type="password" placeholder="Admin password" class="hidden">
-<button onclick="doLogin()">Continue</button>
-<button onclick="backLogin()" style="background:#64748b">Back</button>
-<p class="small">Demo Admin Password: CITY123</p>
-</div>
-</div>
+<p>Register or login to manage city complaints.</p>
+
+<label>Full Name (Registration)</label>
+<input id="name" placeholder="Enter your full name">
+
+<label>Email</label>
+<input id="email" type="email" placeholder="Enter email">
+
+<label>Password</label>
+<input id="password" type="password" placeholder="Minimum 6 characters">
+
+<button onclick="registerUser()">Register</button>
+<button onclick="loginUser()">Login</button>
+<p id="authMessage"></p>
+</section>
+
+<section id="app" class="hidden">
+<div class="card">
+<h2>Welcome, <span id="userName"></span>!</h2>
+<button class="secondary" onclick="logoutUser()">Logout</button>
 </div>
 
-<!-- ADMIN -->
-<div id="adminPage" class="layout hidden">
-<aside class="sidebar">
-<div class="logo">🏙️ CityCare</div>
-<button class="nav active" onclick="openSection('overview',this)">▦ Dashboard</button>
-<button class="nav" onclick="openSection('monitor',this)">◉ Live Monitoring</button>
-<button class="nav" onclick="openSection('complaints',this)">▤ Complaints</button>
-<button class="nav" onclick="openSection('reports',this)">▥ Reports</button>
-<button class="nav" onclick="openSection('settings',this)">⚙ Settings</button>
-<button class="nav" onclick="logout()">⇥ Logout</button>
-</aside>
-
-<main class="main">
-<div class="topbar">
-<strong id="pageTitle">Dashboard Overview</strong>
-<input id="globalSearch" placeholder="Search complaints..." oninput="renderAdmin()">
-<span>🔔 &nbsp; 👤 Admin</span>
-</div>
-
-<!-- OVERVIEW -->
-<section id="overview" class="section active">
 <div class="stats">
-<div class="card stat"><p>◷ Pending</p><h2 id="pending">0</h2><small>Awaiting action</small></div>
-<div class="card stat"><p>↻ In Progress</p><h2 id="progress">0</h2><small>Being handled</small></div>
-<div class="card stat"><p>✓ Solved</p><h2 id="solved">0</h2><small>Resolved complaints</small></div>
-<div class="card stat"><p>▣ Total Complaints</p><h2 id="total">0</h2><small>All submissions</small></div>
+<div class="stat">Total Complaints<strong id="total">0</strong></div>
+<div class="stat">Pending<strong id="pending">0</strong></div>
+<div class="stat">In Progress<strong id="progress">0</strong></div>
+<div class="stat">Resolved<strong id="resolved">0</strong></div>
 </div>
 
-<div class="middle">
 <div class="card">
-<h3>Total Complaints</h3>
-<svg class="chart" viewBox="0 0 600 220" role="img" aria-label="Complaint trend chart">
-<g stroke="#e2e8f0" stroke-width="1">
-<path d="M40 25H580 M40 65H580 M40 105H580 M40 145H580 M40 185H580"/>
-</g>
-<g fill="#64748b" font-size="11">
-<text x="5" y="29">100</text><text x="12" y="69">75</text>
-<text x="12" y="109">50</text><text x="12" y="149">25</text>
-<text x="20" y="189">0</text>
-</g>
-<polyline id="chartLine" points="40,185 100,155 160,165 220,105 280,125 340,85 400,115 460,65 520,90 580,35"
-fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-<polyline points="40,185 100,155 160,165 220,105 280,125 340,85 400,115 460,65 520,90 580,35"
-fill="none" stroke="#60a5fa" stroke-width="2"/>
-<g fill="#64748b" font-size="11">
-<text x="35" y="210">Week 1</text><text x="175" y="210">Week 2</text>
-<text x="320" y="210">Week 3</text><text x="470" y="210">Week 4</text>
-</g>
-</svg>
-<p class="small">Illustrative weekly trend. Connect real date data for live analytics.</p>
-</div>
-<div class="card">
-<h3>Service Level</h3>
-<h1 id="service">0%</h1>
-<div class="bar"><span id="serviceBar" style="width:0%"></span></div>
-<p class="small">Resolved complaints / Total complaints</p>
-<h3>Citizen Feedback</h3>
-<h2>⭐ 4.6 <small>of 5 (Demo)</small></h2>
-</div>
-</div>
-
-<div class="bottom">
-<div class="card">
-<h3>Recent Complaints</h3>
-<div style="overflow-x:auto">
-<table>
-<thead><tr><th>ID</th><th>Citizen</th><th>Category</th><th>Status</th></tr></thead>
-<tbody id="recentRows"></tbody>
-</table>
-</div>
-</div>
-<div class="card">
-<h3>Complaints by Category</h3>
-<div id="categoryBars"></div>
-</div>
-</div>
-</section>
-
-<section id="monitor" class="section">
-<div class="card"><h2>Live Monitoring</h2>
-<p>Current complaint status summary.</p>
-<div id="monitorData"></div></div>
-</section>
-
-<section id="complaints" class="section">
-<div class="card"><h2>Manage Complaints</h2>
-<input id="complaintSearch" placeholder="Search by ID, citizen or area" oninput="renderAdmin()">
-<div id="complaintRows"></div>
-</div>
-</section>
-
-<section id="reports" class="section">
-<div class="card"><h2>Reports</h2>
-<p id="reportSummary"></p>
-<button onclick="downloadReport()">Download CSV Report</button>
-</div>
-</section>
-
-<section id="settings" class="section">
-<div class="card"><h2>Settings</h2>
-<p>CityCare Smart City Management System</p>
-<p>Version 3.0</p>
-<p>Storage: Browser Local Storage (Demo)</p>
-</div>
-</section>
-</main>
-</div>
-
-<!-- CITIZEN -->
-<div id="citizenPage" class="hidden">
-<header><h1>🏙️ CityCare Citizen Portal</h1><p>Report • Track • Improve</p></header>
-<div class="main">
-<div class="card">
-<h2 id="citizenWelcome">Welcome Citizen</h2>
-<button onclick="logout()">Logout</button>
-</div>
-<div class="card">
-<h3>Register a Complaint</h3>
+<h2>Register a Complaint</h2>
 <form id="complaintForm">
 <label>Category</label>
 <select id="category" required>
 <option value="">Select Category</option>
-<option>Road Damage</option><option>Garbage</option>
-<option>Water Leakage</option><option>Street Light</option>
-<option>Drainage</option><option>Other</option>
+<option>Water Supply</option>
+<option>Road Damage</option>
+<option>Electricity</option>
+<option>Garbage</option>
+<option>Drainage</option>
+<option>Street Light</option>
+<option>Other</option>
 </select>
-<label>Location</label><input id="location" required placeholder="Enter area">
-<label>Description</label><textarea id="description" required placeholder="Describe the issue"></textarea>
+
+<label>Location</label>
+<input id="location" placeholder="Enter area or location" required>
+
+<label>Complaint Description</label>
+<textarea id="description" placeholder="Describe your problem..." required></textarea>
+
 <button type="submit">Submit Complaint</button>
 </form>
-</div>
-<div class="card"><h3>My Complaints</h3><div id="myComplaints"></div></div>
-</div>
+<p id="formMessage"></p>
 </div>
 
-<script>
-let data=JSON.parse(localStorage.getItem("cityCareData")||"[]");
-let citizen="";
-let role="";
+<div class="card">
+<h2>Complaint Management</h2>
+<button onclick="loadComplaints()">Refresh Complaints</button>
+<div id="complaintList">Loading complaints...</div>
+</div>
+</section>
+</div>
 
-function save(){localStorage.setItem("cityCareData",JSON.stringify(data))}
-function citizenLoginPage(){
- role="citizen";
- document.getElementById("loginForm").classList.remove("hidden");
- document.getElementById("loginTitle").textContent="Citizen Login";
- document.getElementById("loginName").classList.remove("hidden");
- document.getElementById("loginPass").classList.add("hidden");
-}
-function adminLoginPage(){
- role="admin";
- document.getElementById("loginForm").classList.remove("hidden");
- document.getElementById("loginTitle").textContent="Admin Login";
- document.getElementById("loginName").classList.add("hidden");
- document.getElementById("loginPass").classList.remove("hidden");
-}
-function backLogin(){document.getElementById("loginForm").classList.add("hidden")}
-function doLogin(){
- if(role==="admin"){
-  if(document.getElementById("loginPass").value!=="CITY123"){
-   alert("Incorrect password");return;
-  }
-  document.getElementById("loginPage").classList.add("hidden");
-  document.getElementById("adminPage").classList.remove("hidden");
-  renderAdmin();
- }else{
-  citizen=document.getElementById("loginName").value.trim();
-  if(!citizen){alert("Enter your name");return}
-  document.getElementById("loginPage").classList.add("hidden");
-  document.getElementById("citizenPage").classList.remove("hidden");
-  document.getElementById("citizenWelcome").textContent="Welcome, "+citizen;
-  renderMine();
- }
-}
-function logout(){
- document.getElementById("adminPage").classList.add("hidden");
- document.getElementById("citizenPage").classList.add("hidden");
- document.getElementById("loginPage").classList.remove("hidden");
- document.getElementById("loginPass").value="";
- document.getElementById("loginName").value="";
- backLogin();
-}
-function openSection(id,btn){
- document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
- document.getElementById(id).classList.add("active");
- document.querySelectorAll(".nav").forEach(n=>n.classList.remove("active"));
- btn.classList.add("active");
- document.getElementById("pageTitle").textContent=btn.textContent.trim();
- renderAdmin();
-}
-document.getElementById("complaintForm").addEventListener("submit",e=>{
- e.preventDefault();
- data.unshift({
- id:"CC"+Date.now(),name:citizen,
- category:document.getElementById("category").value,
- location:document.getElementById("location").value,
- description:document.getElementById("description").value,
- status:"Pending",date:new Date().toLocaleDateString()
- });
- save();e.target.reset();renderMine();
- alert("Complaint submitted successfully!");
-});
-function renderMine(){
- let box=document.getElementById("myComplaints");box.innerHTML="";
- let mine=data.filter(c=>c.name===citizen);
- if(!mine.length){box.textContent="No complaints submitted yet.";return}
- mine.forEach(c=>{
-  let d=document.createElement("div");d.className="complaint-card";
-  d.textContent=c.id+" | "+c.category+" | "+c.location+" | "+c.status;
-  box.appendChild(d);
- });
-}
-function renderAdmin(){
- let pending=data.filter(c=>c.status==="Pending").length;
- let progress=data.filter(c=>c.status==="In Progress").length;
- let solved=data.filter(c=>c.status==="Resolved").length;
- document.getElementById("pending").textContent=pending;
- document.getElementById("progress").textContent=progress;
- document.getElementById("solved").textContent=solved;
- document.getElementById("total").textContent=data.length;
- let rate=data.length?Math.round(solved/data.length*100):0;
- document.getElementById("service").textContent=rate+"%";
- document.getElementById("serviceBar").style.width=rate+"%";
- document.getElementById("recentRows").innerHTML="";
- data.slice(0,5).forEach(c=>{
-  let tr=document.createElement("tr");
-  [c.id,c.name,c.category].forEach(v=>{
-   let td=document.createElement("td");td.textContent=v;tr.appendChild(td);
-  });
-  let td=document.createElement("td");
-  let tag=document.createElement("span");
-  tag.className="tag "+(c.status==="Resolved"?"done":c.status==="In Progress"?"progress":"");
-  tag.textContent=c.status;td.appendChild(tag);tr.appendChild(td);
-  document.getElementById("recentRows").appendChild(tr);
- });
- let cats=[...new Set(data.map(c=>c.category))];
- let bars=document.getElementById("categoryBars");bars.innerHTML="";
- if(!cats.length)bars.textContent="No category data yet.";
- cats.forEach(cat=>{
-  let count=data.filter(c=>c.category===cat).length;
-  let label=document.createElement("p");label.textContent=cat+" — "+count;
-  let bar=document.createElement("div");bar.className="bar";
-  let span=document.createElement("span");span.style.width=(count/data.length*100)+"%";
-  bar.appendChild(span);bars.append(label,bar);
- });
- let query=(document.getElementById("globalSearch").value+
- " "+(document.getElementById("complaintSearch")?.value||"")).toLowerCase();
- let filtered=data.filter(c=>(c.id+c.name+c.category+c.location).toLowerCase().includes(query));
- let rows=document.getElementById("complaintRows");rows.innerHTML="";
- filtered.forEach(c=>{
-  let d=document.createElement("div");d.className="complaint-card";
-  let title=document.createElement("b");title.textContent=c.category+" | "+c.id;
-  let info=document.createElement("p");info.textContent=c.name+" • "+c.location+" • "+c.date;
-  let desc=document.createElement("p");desc.textContent=c.description;
-  let select=document.createElement("select");
-  ["Pending","In Progress","Resolved"].forEach(s=>{
-   let o=document.createElement("option");o.value=s;o.textContent=s;
-   if(c.status===s)o.selected=true;select.appendChild(o);
-  });
-  select.addEventListener("change",()=>{c.status=select.value;save();renderAdmin()});
-  d.append(title,info,desc,select);rows.appendChild(d);
- });
- document.getElementById("monitorData").textContent=
- "Pending: "+pending+" | In Progress: "+progress+" | Resolved: "+solved;
- document.getElementById("reportSummary").textContent=
- "Total: "+data.length+", Pending: "+pending+", In Progress: "+progress+", Resolved: "+solved;
-}
-function downloadReport(){
- let csv="ID,Citizen,Category,Location,Description,Status,Date\n"+
- data.map(c=>[c.id,c.name,c.category,c.location,c.description,c.status,c.date]
- .map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(",")).join("\n");
- let a=document.createElement("a");
- a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv"}));
- a.download="citycare-report.csv";a.click();URL.revokeObjectURL(a.href);
-}
-</script>
-</body>
-</html>
+<footer>CityCare Smart City Project | 2026</footer>
+
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
-import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+import {
+ getAuth, createUserWithEmailAndPassword,
+ signInWithEmailAndPassword, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
+import {
+ getFirestore, collection, addDoc, getDocs,
+ updateDoc, deleteDoc, doc, query, orderBy
+} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
 const firebaseConfig = {
-  apiKey: "AIzaSyD5azESLZCLjmO1PRhmVis_s4vrytJ53vw",
-  authDomain: "citycare-smart-city.firebaseapp.com",
-  projectId: "citycare-smart-city",
-  storageBucket: "citycare-smart-city.firebasestorage.app",
-  messagingSenderId: "395035007481",
-  appId: "1:395035007481:web:994b3b96b46b7745b0c528"
+ apiKey: "AIzaSyD5azESLZCLjmO1PRhmVis_s4vrytJ53vw",
+ authDomain: "citycare-smart-city.firebaseapp.com",
+ projectId: "citycare-smart-city",
+ storageBucket: "citycare-smart-city.firebasestorage.app",
+ messagingSenderId: "395035007481",
+ appId: "1:395035007481:web:994b3b96b46b7745b0c528"
 };
 
 const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
 const db = getFirestore(app);
 
-console.log("CityCare Firebase Connected!");
+let currentUser = null;
+let currentName = "";
+
+window.registerUser = async function(){
+ const name = document.getElementById("name").value.trim();
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ if(!name || !email || password.length < 6){
+  document.getElementById("authMessage").textContent =
+   "Enter name, valid email and password (minimum 6 characters).";
+  return;
+ }
+
+ try{
+  const result = await createUserWithEmailAndPassword(auth,email,password);
+  await addDoc(collection(db,"users"),{
+   uid:result.user.uid,
+   name:name,
+   email:email,
+   createdAt:new Date().toISOString()
+  });
+  currentName = name;
+  document.getElementById("authMessage").textContent = "Registration successful!";
+ }catch(e){
+  document.getElementById("authMessage").textContent = e.message;
+ }
+};
+
+window.loginUser = async function(){
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+ try{
+  await signInWithEmailAndPassword(auth,email,password);
+ }catch(e){
+  document.getElementById("authMessage").textContent = e.message;
+ }
+};
+
+window.logoutUser = async function(){
+ await signOut(auth);
+};
+
+onAuthStateChanged(auth,async user=>{
+ currentUser = user;
+ document.getElementById("auth").classList.toggle("hidden",!!user);
+ document.getElementById("app").classList.toggle("hidden",!user);
+
+ if(user){
+  const savedName = await getUserName(user);
+  currentName = savedName || user.email;
+  document.getElementById("userName").textContent = currentName;
+  await loadComplaints();
+ }
+});
+
+async function getUserName(user){
+ try{
+  const snap = await getDocs(collection(db,"users"));
+  const found = snap.docs.find(d=>d.data().uid===user.uid);
+  return found ? found.data().name : user.email;
+ }catch(e){
+  return user.email;
+ }
+}
+
+document.getElementById("complaintForm").addEventListener("submit",async e=>{
+ e.preventDefault();
+ if(!currentUser)return;
+
+ const complaint = {
+  uid:currentUser.uid,
+  citizen:currentName,
+  email:currentUser.email,
+  category:document.getElementById("category").value,
+  location:document.getElementById("location").value.trim(),
+  description:document.getElementById("description").value.trim(),
+  status:"Pending",
+  createdAt:new Date().toISOString()
+ };
+
+ try{
+  await addDoc(collection(db,"complaints"),complaint);
+  document.getElementById("formMessage").textContent =
+   "Complaint submitted successfully!";
+  e.target.reset();
+  await loadComplaints();
+ }catch(err){
+  document.getElementById("formMessage").textContent = err.message;
+ }
+});
+
+window.loadComplaints = async function(){
+ if(!currentUser)return;
+
+ const list = document.getElementById("complaintList");
+ list.textContent = "Loading...";
+
+ try{
+  const q = query(collection(db,"complaints"),orderBy("createdAt","desc"));
+  const snap = await getDocs(q);
+  const complaints = snap.docs.map(d=>({id:d.id,...d.data()}));
+
+  const mine = complaints.filter(c=>c.uid===currentUser.uid);
+  const total = complaints.length;
+  const pending = complaints.filter(c=>c.status==="Pending").length;
+  const progress = complaints.filter(c=>c.status==="In Progress").length;
+  const resolved = complaints.filter(c=>c.status==="Resolved").length;
+
+  document.getElementById("total").textContent=total;
+  document.getElementById("pending").textContent=pending;
+  document.getElementById("progress").textContent=progress;
+  document.getElementById("resolved").textContent=resolved;
+
+  list.innerHTML = "";
+
+  if(mine.length===0){
+   list.textContent="No complaints registered yet.";
+   return;
+  }
+
+  mine.forEach(c=>{
+   const item=document.createElement("div");
+   item.className="item";
+
+   const title=document.createElement("h3");
+   title.textContent=c.category;
+
+   const location=document.createElement("p");
+   location.textContent="Location: "+c.location;
+
+   const description=document.createElement("p");
+   description.textContent=c.description;
+
+   const status=document.createElement("p");
+   status.className="status";
+   status.textContent="Status: "+c.status;
+
+   const date=document.createElement("small");
+   date.textContent="Submitted: "+new Date(c.createdAt).toLocaleString();
+
+   item.append(title,location,description,status,date);
+   list.appendChild(item);
+  });
+ }catch(e){
+  list.textContent="Error: "+e.message;
+ }
+};
 </script>
+</body>
+</html>
