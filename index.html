@@ -357,3 +357,21 @@ function downloadReport(){
 </script>
 </body>
 </html>
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import { getFirestore } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyD5azESLZCLjmO1PRhmVis_s4vrytJ53vw",
+  authDomain: "citycare-smart-city.firebaseapp.com",
+  projectId: "citycare-smart-city",
+  storageBucket: "citycare-smart-city.firebasestorage.app",
+  messagingSenderId: "395035007481",
+  appId: "1:395035007481:web:994b3b96b46b7745b0c528"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+console.log("CityCare Firebase Connected!");
+</script>
