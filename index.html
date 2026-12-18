@@ -3,79 +3,75 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>CityCare | Smart City</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial;background:#f2f5fb;color:#17243b}
-header{background:#142d50;color:white;padding:20px}
+body{margin:0;font-family:Arial,sans-serif;background:#f3f6fc;color:#1d2b43}
+header{background:#142d50;color:white;padding:22px}
 header h1{margin:0}
-header p{margin:6px 0 0;color:#cbd8ed}
-.container{max-width:1000px;margin:25px auto;padding:15px}
-.card{background:white;padding:22px;border-radius:13px;margin-bottom:18px;box-shadow:0 3px 14px #142d5010}
-h2{color:#18365e}
-input,select,textarea{width:100%;padding:12px;margin:8px 0 14px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px}
-textarea{min-height:90px}
-button{background:#1764d1;color:white;border:0;padding:11px 17px;border-radius:7px;cursor:pointer;margin:4px}
+header p{color:#d5e2f4;margin-bottom:0}
+main{max-width:1050px;margin:25px auto;padding:0 15px}
+.card{background:white;padding:22px;border-radius:14px;margin-bottom:18px;box-shadow:0 4px 18px #142d5010}
+h2{color:#17385f;margin-top:0}
+input,select,textarea{width:100%;padding:13px;margin:7px 0 15px;border:1px solid #ccd6e4;border-radius:8px;font-size:15px}
+textarea{min-height:100px}
+button{background:#1764d1;color:white;border:0;border-radius:8px;padding:12px 17px;margin:4px;cursor:pointer}
 button:hover{opacity:.88}
-.secondary{background:#52647d}
+.secondary{background:#53657e}
 .danger{background:#c0392b}
-.hidden{display:none}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
-.stat{background:#eaf2ff;padding:18px;border-radius:10px}
-.stat strong{display:block;font-size:27px;color:#1456ad;margin-top:8px}
-.item{border:1px solid #e0e6ef;padding:15px;border-radius:9px;margin:12px 0}
-small{color:#66758a}
-.status{font-weight:bold;color:#1456ad}
-footer{text-align:center;padding:20px;color:#738096}
+.hidden{display:none!important}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:12px}
+.stat{background:#eaf2ff;padding:17px;border-radius:10px}
+.stat strong{display:block;font-size:28px;color:#1559ad;margin-top:8px}
+.item{border:1px solid #dfe6ef;padding:15px;border-radius:10px;margin:12px 0}
+.item h3{margin-top:0}
+.status{font-weight:bold;color:#1559ad}
+.message{padding:10px;color:#174d31}
+footer{text-align:center;padding:25px;color:#75839a}
 </style>
 </head>
 <body>
-
 <header>
 <h1>🏙️ CityCare</h1>
 <p>Smart City Complaint Management System</p>
 </header>
 
-<div class="container">
-
+<main>
 <section id="auth" class="card">
 <h2>Welcome to CityCare</h2>
-<p>Register or login to manage city complaints.</p>
-
-<label>Full Name (Registration)</label>
+<p>Register a new account or login.</p>
+<label>Full Name (for registration)</label>
 <input id="name" placeholder="Enter your full name">
-
 <label>Email</label>
-<input id="email" type="email" placeholder="Enter email">
-
+<input id="email" type="email" placeholder="Enter your email">
 <label>Password</label>
-<input id="password" type="password" placeholder="Minimum 6 characters">
-
-<button onclick="registerUser()">Register</button>
+<input id="password" type="password" placeholder="At least 6 characters">
+<button onclick="registerUser()">Create Account</button>
 <button onclick="loginUser()">Login</button>
-<p id="authMessage"></p>
+<p id="authMessage" class="message"></p>
 </section>
 
-<section id="app" class="hidden">
+<section id="dashboard" class="hidden">
 <div class="card">
-<h2>Welcome, <span id="userName"></span>!</h2>
+<h2 id="welcome">Dashboard</h2>
+<p id="roleLabel"></p>
 <button class="secondary" onclick="logoutUser()">Logout</button>
 </div>
 
-<div class="stats">
+<div class="grid">
 <div class="stat">Total Complaints<strong id="total">0</strong></div>
 <div class="stat">Pending<strong id="pending">0</strong></div>
 <div class="stat">In Progress<strong id="progress">0</strong></div>
 <div class="stat">Resolved<strong id="resolved">0</strong></div>
 </div>
 
-<div class="card">
+<div id="citizenForm" class="card">
 <h2>Register a Complaint</h2>
 <form id="complaintForm">
-<label>Category</label>
+<label>Complaint Category</label>
 <select id="category" required>
-<option value="">Select Category</option>
+<option value="">Select category</option>
 <option>Water Supply</option>
 <option>Road Damage</option>
 <option>Electricity</option>
@@ -84,198 +80,203 @@ footer{text-align:center;padding:20px;color:#738096}
 <option>Street Light</option>
 <option>Other</option>
 </select>
-
 <label>Location</label>
-<input id="location" placeholder="Enter area or location" required>
-
-<label>Complaint Description</label>
-<textarea id="description" placeholder="Describe your problem..." required></textarea>
-
+<input id="location" required placeholder="Enter area or address">
+<label>Description</label>
+<textarea id="description" required placeholder="Describe your complaint"></textarea>
 <button type="submit">Submit Complaint</button>
 </form>
-<p id="formMessage"></p>
+<p id="formMessage" class="message"></p>
 </div>
 
 <div class="card">
-<h2>Complaint Management</h2>
-<button onclick="loadComplaints()">Refresh Complaints</button>
-<div id="complaintList">Loading complaints...</div>
+<h2 id="listTitle">My Complaints</h2>
+<button class="secondary" onclick="loadComplaints()">Refresh</button>
+<div id="complaintList">Loading...</div>
 </div>
 </section>
-</div>
+</main>
 
 <footer>CityCare Smart City Project | 2026</footer>
 
 <script type="module">
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
+import {initializeApp} from "https://www.gstatic.com/firebasejs/12.0.0/firebase-app.js";
 import {
- getAuth, createUserWithEmailAndPassword,
- signInWithEmailAndPassword, signOut, onAuthStateChanged
+ getAuth,createUserWithEmailAndPassword,
+ signInWithEmailAndPassword,signOut,onAuthStateChanged
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-auth.js";
 import {
- getFirestore, collection, addDoc, getDocs,
- updateDoc, deleteDoc, doc, query, orderBy
+ getFirestore,collection,addDoc,getDocs,updateDoc,
+ deleteDoc,doc,setDoc,getDoc,query,where,orderBy,serverTimestamp
 } from "https://www.gstatic.com/firebasejs/12.0.0/firebase-firestore.js";
 
-const firebaseConfig = {
- apiKey: "AIzaSyD5azESLZCLjmO1PRhmVis_s4vrytJ53vw",
- authDomain: "citycare-smart-city.firebaseapp.com",
- projectId: "citycare-smart-city",
- storageBucket: "citycare-smart-city.firebasestorage.app",
- messagingSenderId: "395035007481",
- appId: "1:395035007481:web:994b3b96b46b7745b0c528"
+const firebaseConfig={
+ apiKey:"AIzaSyD5azESLZCLjmO1PRhmVis_s4vrytJ53vw",
+ authDomain:"citycare-smart-city.firebaseapp.com",
+ projectId:"citycare-smart-city",
+ storageBucket:"citycare-smart-city.firebasestorage.app",
+ messagingSenderId:"395035007481",
+ appId:"1:395035007481:web:994b3b96b46b7745b0c528"
 };
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-let currentUser = null;
-let currentName = "";
+let currentUser=null;
+let isAdmin=false;
+let currentName="";
 
-window.registerUser = async function(){
- const name = document.getElementById("name").value.trim();
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+const el=id=>document.getElementById(id);
 
- if(!name || !email || password.length < 6){
-  document.getElementById("authMessage").textContent =
-   "Enter name, valid email and password (minimum 6 characters).";
+window.registerUser=async()=>{
+ const name=el("name").value.trim();
+ const email=el("email").value.trim();
+ const password=el("password").value;
+ if(!name||!email||password.length<6){
+  el("authMessage").textContent="Enter your name, email and a password of at least 6 characters.";
   return;
  }
-
  try{
-  const result = await createUserWithEmailAndPassword(auth,email,password);
-  await addDoc(collection(db,"users"),{
-   uid:result.user.uid,
-   name:name,
-   email:email,
-   createdAt:new Date().toISOString()
+  const result=await createUserWithEmailAndPassword(auth,email,password);
+  await setDoc(doc(db,"users",result.user.uid),{
+   name,email,createdAt:new Date().toISOString()
   });
-  currentName = name;
-  document.getElementById("authMessage").textContent = "Registration successful!";
- }catch(e){
-  document.getElementById("authMessage").textContent = e.message;
+  el("authMessage").textContent="Account created successfully!";
+ }catch(error){
+  el("authMessage").textContent=error.message;
  }
 };
 
-window.loginUser = async function(){
- const email = document.getElementById("email").value.trim();
- const password = document.getElementById("password").value;
+window.loginUser=async()=>{
+ const email=el("email").value.trim();
+ const password=el("password").value;
  try{
   await signInWithEmailAndPassword(auth,email,password);
- }catch(e){
-  document.getElementById("authMessage").textContent = e.message;
+ }catch(error){
+  el("authMessage").textContent=error.message;
  }
 };
 
-window.logoutUser = async function(){
- await signOut(auth);
-};
+window.logoutUser=()=>signOut(auth);
 
 onAuthStateChanged(auth,async user=>{
- currentUser = user;
- document.getElementById("auth").classList.toggle("hidden",!!user);
- document.getElementById("app").classList.toggle("hidden",!user);
+ currentUser=user;
+ if(!user){
+  el("auth").classList.remove("hidden");
+  el("dashboard").classList.add("hidden");
+  return;
+ }
+ try{
+  const profile=await getDoc(doc(db,"users",user.uid));
+  currentName=profile.exists()?profile.data().name:user.email;
+  const adminDoc=await getDoc(doc(db,"admins",user.uid));
+  isAdmin=adminDoc.exists();
 
- if(user){
-  const savedName = await getUserName(user);
-  currentName = savedName || user.email;
-  document.getElementById("userName").textContent = currentName;
+  el("auth").classList.add("hidden");
+  el("dashboard").classList.remove("hidden");
+  el("welcome").textContent="Welcome, "+currentName;
+  el("roleLabel").textContent=isAdmin?"Administrator Dashboard":"Citizen Dashboard";
+  el("listTitle").textContent=isAdmin?"All City Complaints":"My Complaints";
+  el("citizenForm").classList.toggle("hidden",isAdmin);
   await loadComplaints();
+ }catch(error){
+  alert("Could not load account: "+error.message);
  }
 });
 
-async function getUserName(user){
+el("complaintForm").addEventListener("submit",async event=>{
+ event.preventDefault();
+ if(!currentUser||isAdmin)return;
  try{
-  const snap = await getDocs(collection(db,"users"));
-  const found = snap.docs.find(d=>d.data().uid===user.uid);
-  return found ? found.data().name : user.email;
- }catch(e){
-  return user.email;
- }
-}
-
-document.getElementById("complaintForm").addEventListener("submit",async e=>{
- e.preventDefault();
- if(!currentUser)return;
-
- const complaint = {
-  uid:currentUser.uid,
-  citizen:currentName,
-  email:currentUser.email,
-  category:document.getElementById("category").value,
-  location:document.getElementById("location").value.trim(),
-  description:document.getElementById("description").value.trim(),
-  status:"Pending",
-  createdAt:new Date().toISOString()
- };
-
- try{
-  await addDoc(collection(db,"complaints"),complaint);
-  document.getElementById("formMessage").textContent =
-   "Complaint submitted successfully!";
-  e.target.reset();
+  await addDoc(collection(db,"complaints"),{
+   uid:currentUser.uid,
+   citizen:currentName,
+   email:currentUser.email,
+   category:el("category").value,
+   location:el("location").value.trim(),
+   description:el("description").value.trim(),
+   status:"Pending",
+   createdAt:serverTimestamp()
+  });
+  el("formMessage").textContent="Complaint submitted successfully!";
+  el("complaintForm").reset();
   await loadComplaints();
- }catch(err){
-  document.getElementById("formMessage").textContent = err.message;
+ }catch(error){
+  el("formMessage").textContent="Error: "+error.message;
  }
 });
 
-window.loadComplaints = async function(){
+window.loadComplaints=async()=>{
  if(!currentUser)return;
-
- const list = document.getElementById("complaintList");
- list.textContent = "Loading...";
-
+ const list=el("complaintList");
+ list.textContent="Loading complaints...";
  try{
-  const q = query(collection(db,"complaints"),orderBy("createdAt","desc"));
-  const snap = await getDocs(q);
-  const complaints = snap.docs.map(d=>({id:d.id,...d.data()}));
-
-  const mine = complaints.filter(c=>c.uid===currentUser.uid);
-  const total = complaints.length;
-  const pending = complaints.filter(c=>c.status==="Pending").length;
-  const progress = complaints.filter(c=>c.status==="In Progress").length;
-  const resolved = complaints.filter(c=>c.status==="Resolved").length;
-
-  document.getElementById("total").textContent=total;
-  document.getElementById("pending").textContent=pending;
-  document.getElementById("progress").textContent=progress;
-  document.getElementById("resolved").textContent=resolved;
-
-  list.innerHTML = "";
-
-  if(mine.length===0){
-   list.textContent="No complaints registered yet.";
+  let q;
+  if(isAdmin){
+   q=query(collection(db,"complaints"),orderBy("createdAt","desc"));
+  }else{
+   q=query(collection(db,"complaints"),where("uid","==",currentUser.uid),orderBy("createdAt","desc"));
+  }
+  const snap=await getDocs(q);
+  const complaints=snap.docs.map(d=>({id:d.id,...d.data()}));
+  el("total").textContent=complaints.length;
+  el("pending").textContent=complaints.filter(c=>c.status==="Pending").length;
+  el("progress").textContent=complaints.filter(c=>c.status==="In Progress").length;
+  el("resolved").textContent=complaints.filter(c=>c.status==="Resolved").length;
+  list.innerHTML="";
+  if(!complaints.length){
+   list.textContent="No complaints found.";
    return;
   }
-
-  mine.forEach(c=>{
-   const item=document.createElement("div");
-   item.className="item";
-
-   const title=document.createElement("h3");
-   title.textContent=c.category;
-
-   const location=document.createElement("p");
-   location.textContent="Location: "+c.location;
-
+  complaints.forEach(c=>{
+   const box=document.createElement("div");
+   box.className="item";
+   const heading=document.createElement("h3");
+   heading.textContent=c.category||"Complaint";
+   const details=document.createElement("p");
+   details.textContent="Location: "+c.location;
    const description=document.createElement("p");
    description.textContent=c.description;
-
+   const citizen=document.createElement("p");
+   citizen.textContent="Citizen: "+(c.citizen||"");
    const status=document.createElement("p");
    status.className="status";
    status.textContent="Status: "+c.status;
+   box.append(heading,details,description,citizen,status);
 
-   const date=document.createElement("small");
-   date.textContent="Submitted: "+new Date(c.createdAt).toLocaleString();
-
-   item.append(title,location,description,status,date);
-   list.appendChild(item);
+   if(isAdmin){
+    const select=document.createElement("select");
+    ["Pending","In Progress","Resolved"].forEach(value=>{
+     const option=document.createElement("option");
+     option.value=value;
+     option.textContent=value;
+     if(c.status===value)option.selected=true;
+     select.appendChild(option);
+    });
+    select.addEventListener("change",async()=>{
+     try{
+      await updateDoc(doc(db,"complaints",c.id),{status:select.value});
+      await loadComplaints();
+     }catch(error){alert(error.message);}
+    });
+    const remove=document.createElement("button");
+    remove.className="danger";
+    remove.textContent="Delete";
+    remove.onclick=async()=>{
+     if(confirm("Delete this complaint?")){
+      try{
+       await deleteDoc(doc(db,"complaints",c.id));
+       await loadComplaints();
+      }catch(error){alert(error.message);}
+     }
+    };
+    box.append(select,remove);
+   }
+   list.appendChild(box);
   });
- }catch(e){
-  list.textContent="Error: "+e.message;
+ }catch(error){
+  list.textContent="Could not load complaints: "+error.message;
  }
 };
 </script>
