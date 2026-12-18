@@ -4,47 +4,58 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CityCare - Smart City</title>
+<title>CityCare | Smart City Portal</title>
+
 <style>
-body {
-  font-family: Arial;
-  background: #f1f5f9;
-  margin: 0;
-  color: #123c69;
+*{box-sizing:border-box}
+body{
+ margin:0;font-family:Arial,sans-serif;
+ background:#f1f5f9;color:#172554
 }
-header {
-  background: #123c69;
-  color: white;
-  text-align: center;
-  padding: 25px;
+header{
+ background:#123c69;color:white;
+ padding:22px;text-align:center
 }
-.container {
-  max-width: 600px;
-  margin: 25px auto;
-  padding: 15px;
+header h1{margin:0}
+.container{max-width:900px;margin:auto;padding:18px}
+.card{
+ background:white;padding:20px;
+ border-radius:12px;margin:15px 0;
+ box-shadow:0 3px 12px #0001
 }
-.card {
-  background: white;
-  padding: 20px;
-  border-radius: 12px;
-  margin-bottom: 20px;
+input,select,textarea{
+ width:100%;padding:12px;margin:8px 0 15px;
+ border:1px solid #cbd5e1;border-radius:7px;
+ font-size:15px
 }
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 10px 0;
-  box-sizing: border-box;
+button{
+ background:#2563eb;color:white;border:0;
+ padding:12px 18px;border-radius:7px;
+ cursor:pointer;margin:5px
 }
-button {
-  background: #2563eb;
-  color: white;
-  padding: 12px;
-  border: none;
-  border-radius: 7px;
-  width: 100%;
+.secondary{background:#475569}
+.green{background:#15803d}
+.red{background:#b91c1c}
+.stats{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:12px
 }
+.stat{
+ background:#eff6ff;padding:16px;
+ border-radius:10px;text-align:center
+}
+.stat h2{color:#2563eb}
+.complaint{
+ border:1px solid #e2e8f0;
+ padding:15px;border-radius:9px;margin:12px 0
+}
+.hidden{display:none}
+.status{font-weight:bold;color:#2563eb}
+small{color:#64748b}
+footer{text-align:center;padding:20px;color:#64748b}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -54,12 +65,53 @@ button {
 
 <div class="container">
 
+<!-- HOME -->
+<section id="home">
 <div class="card">
-<h2>Report City Problem</h2>
+<h2>Welcome to CityCare!</h2>
+<p>Report city problems and help make your city better.</p>
+<h3>Select Your Portal</h3>
+<button onclick="showCitizenLogin()">Citizen Login</button>
+<button class="secondary" onclick="showAdminLogin()">Admin Login</button>
+</div>
+</section>
 
-<form id="form">
-<input id="name" placeholder="Your Name" required>
+<!-- CITIZEN LOGIN -->
+<section id="citizenLogin" class="hidden">
+<div class="card">
+<h2>Citizen Login</h2>
+<label>Your Name</label>
+<input id="citizenName" placeholder="Enter your name">
+<button onclick="citizenLogin()">Login</button>
+<button class="secondary" onclick="goHome()">Back</button>
+</div>
+</section>
 
+<!-- ADMIN LOGIN -->
+<section id="adminLogin" class="hidden">
+<div class="card">
+<h2>Admin Login</h2>
+<label>Admin Password</label>
+<input id="adminPassword" type="password"
+placeholder="Enter demo password">
+<button onclick="adminLogin()">Login</button>
+<button class="secondary" onclick="goHome()">Back</button>
+<p><small>Demo password: CITY123</small></p>
+</div>
+</section>
+
+<!-- CITIZEN DASHBOARD -->
+<section id="citizenDashboard" class="hidden">
+<div class="card">
+<h2>👤 Citizen Dashboard</h2>
+<p>Welcome, <b id="welcomeName"></b>!</p>
+<button class="secondary" onclick="logout()">Logout</button>
+</div>
+
+<div class="card">
+<h3>📝 Register a Complaint</h3>
+<form id="complaintForm">
+<label>Problem Category</label>
 <select id="category" required>
 <option value="">Select Problem</option>
 <option>Road Damage</option>
@@ -67,66 +119,257 @@ button {
 <option>Water Leakage</option>
 <option>Street Light</option>
 <option>Drainage</option>
+<option>Other</option>
 </select>
 
-<input id="location" placeholder="Enter Location" required>
+<label>Location</label>
+<input id="location" required placeholder="Enter area name">
 
-<textarea id="description"
-placeholder="Describe your problem" required></textarea>
+<label>Description</label>
+<textarea id="description" required
+placeholder="Describe your problem"></textarea>
 
 <button type="submit">Submit Complaint</button>
 </form>
 </div>
 
 <div class="card">
-<h2>Complaint Dashboard</h2>
-<h3>Total Complaints: <span id="total">0</span></h3>
-<div id="list"></div>
+<h3>My Complaints</h3>
+<div id="myComplaints"></div>
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+<section id="adminDashboard" class="hidden">
+<div class="card">
+<h2>🛡️ Admin Dashboard</h2>
+<p>Manage all city complaints.</p>
+<button class="secondary" onclick="logout()">Logout</button>
 </div>
 
+<div class="stats">
+<div class="stat">
+Total Complaints
+<h2 id="total">0</h2>
 </div>
+<div class="stat">
+Pending
+<h2 id="pending">0</h2>
+</div>
+<div class="stat">
+In Progress
+<h2 id="progress">0</h2>
+</div>
+<div class="stat">
+Resolved
+<h2 id="resolved">0</h2>
+</div>
+</div>
+
+<div class="card">
+<h3>All Complaints</h3>
+<input id="adminSearch"
+placeholder="Search ID, name or location">
+<div id="allComplaints"></div>
+</div>
+</section>
+
+</div>
+
+<footer>
+<p>CityCare © 2026 | Smart City Project</p>
+</footer>
 
 <script>
 let complaints = JSON.parse(
-localStorage.getItem("complaints") || "[]"
+localStorage.getItem("cityCareData") || "[]"
 );
 
-function show() {
-document.getElementById("total").innerText =
-complaints.length;
+let currentCitizen = "";
 
-document.getElementById("list").innerHTML =
-complaints.map(c =>
-`<div class="card">
-<h3>${c.category}</h3>
-<p>${c.name}</p>
-<p>${c.location}</p>
-<p>${c.description}</p>
-<p>Status: ${c.status}</p>
-</div>`
-).join("");
+function saveData(){
+localStorage.setItem(
+"cityCareData",JSON.stringify(complaints)
+);
 }
 
-document.getElementById("form").onsubmit = function(e) {
+function hideAll(){
+["home","citizenLogin","adminLogin",
+"citizenDashboard","adminDashboard"].forEach(id=>{
+document.getElementById(id).classList.add("hidden");
+});
+}
+
+function goHome(){
+hideAll();
+document.getElementById("home").classList.remove("hidden");
+}
+
+function showCitizenLogin(){
+hideAll();
+document.getElementById("citizenLogin").classList.remove("hidden");
+}
+
+function showAdminLogin(){
+hideAll();
+document.getElementById("adminLogin").classList.remove("hidden");
+}
+
+function citizenLogin(){
+let name=document.getElementById("citizenName").value.trim();
+
+if(!name){
+alert("Please enter your name");
+return;
+}
+
+currentCitizen=name;
+document.getElementById("welcomeName").textContent=name;
+
+hideAll();
+document.getElementById("citizenDashboard").classList.remove("hidden");
+renderMyComplaints();
+}
+
+function adminLogin(){
+let password=document.getElementById("adminPassword").value;
+
+if(password==="CITY123"){
+hideAll();
+document.getElementById("adminDashboard").classList.remove("hidden");
+renderAdmin();
+}else{
+alert("Incorrect password!");
+}
+}
+
+function logout(){
+currentCitizen="";
+document.getElementById("citizenName").value="";
+document.getElementById("adminPassword").value="";
+goHome();
+}
+
+document.getElementById("complaintForm")
+.addEventListener("submit",function(e){
+
 e.preventDefault();
 
-complaints.push({
-name: document.getElementById("name").value,
-category: document.getElementById("category").value,
-location: document.getElementById("location").value,
-description: document.getElementById("description").value,
-status: "Pending"
-});
-
-localStorage.setItem("complaints",
-JSON.stringify(complaints));
-
-this.reset();
-show();
-alert("Complaint Submitted Successfully!");
+let complaint={
+id:"CC"+Date.now(),
+name:currentCitizen,
+category:document.getElementById("category").value,
+location:document.getElementById("location").value,
+description:document.getElementById("description").value,
+status:"Pending",
+date:new Date().toLocaleDateString()
 };
 
-show();
+complaints.unshift(complaint);
+saveData();
+this.reset();
+renderMyComplaints();
+
+alert("Complaint Submitted! ID: "+complaint.id);
+});
+
+function renderMyComplaints(){
+
+let list=document.getElementById("myComplaints");
+list.innerHTML="";
+
+let mine=complaints.filter(c=>c.name===currentCitizen);
+
+if(mine.length===0){
+list.textContent="No complaints submitted yet.";
+return;
+}
+
+mine.forEach(c=>{
+let div=document.createElement("div");
+div.className="complaint";
+
+let title=document.createElement("h3");
+title.textContent=c.category;
+
+let id=document.createElement("p");
+id.textContent="ID: "+c.id;
+
+let loc=document.createElement("p");
+loc.textContent="Location: "+c.location;
+
+let status=document.createElement("p");
+status.className="status";
+status.textContent="Status: "+c.status;
+
+div.append(title,id,loc,status);
+list.appendChild(div);
+});
+}
+
+function renderAdmin(){
+
+document.getElementById("total").textContent=complaints.length;
+document.getElementById("pending").textContent=
+complaints.filter(c=>c.status==="Pending").length;
+document.getElementById("progress").textContent=
+complaints.filter(c=>c.status==="In Progress").length;
+document.getElementById("resolved").textContent=
+complaints.filter(c=>c.status==="Resolved").length;
+
+let search=document.getElementById("adminSearch").value.toLowerCase();
+let list=document.getElementById("allComplaints");
+list.innerHTML="";
+
+let filtered=complaints.filter(c=>
+(c.id+c.name+c.location+c.category).toLowerCase().includes(search)
+);
+
+if(filtered.length===0){
+list.textContent="No complaints found.";
+return;
+}
+
+filtered.forEach(c=>{
+
+let div=document.createElement("div");
+div.className="complaint";
+
+let title=document.createElement("h3");
+title.textContent=c.category;
+
+let details=document.createElement("p");
+details.textContent="ID: "+c.id+" | Citizen: "+c.name+
+" | Location: "+c.location;
+
+let description=document.createElement("p");
+description.textContent=c.description;
+
+let select=document.createElement("select");
+
+["Pending","In Progress","Resolved"].forEach(s=>{
+let option=document.createElement("option");
+option.value=s;
+option.textContent=s;
+if(c.status===s)option.selected=true;
+select.appendChild(option);
+});
+
+select.addEventListener("change",function(){
+c.status=select.value;
+saveData();
+renderAdmin();
+});
+
+div.append(title,details,description,select);
+list.appendChild(div);
+});
+}
+
+document.getElementById("adminSearch")
+.addEventListener("input",renderAdmin);
+
+goHome();
 </script>
 
 </body>
